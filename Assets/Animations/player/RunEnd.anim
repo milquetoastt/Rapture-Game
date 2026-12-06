@@ -7,7 +7,7 @@ AnimationClip:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: RunEnd
-  serializedVersion: 7
+  serializedVersion: 8
   m_Legacy: 0
   m_Compressed: 0
   m_UseHighQualityCurve: 1
@@ -21,9 +21,9 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -6423867965425660988, guid: 589e0aa0becd5024bb1c4da887cdd9c8, type: 3}
+      value: {fileID: -8684840309659210511, guid: d76ee548275720b4ba2acd9bb888cf5a, type: 3}
     - time: 0.16666667
-      value: {fileID: 2534657202276020473, guid: 589e0aa0becd5024bb1c4da887cdd9c8, type: 3}
+      value: {fileID: -6404507051253915178, guid: d76ee548275720b4ba2acd9bb888cf5a, type: 3}
     - time: 0.33333334
       value: {fileID: 2534657202276020473, guid: 589e0aa0becd5024bb1c4da887cdd9c8, type: 3}
     attribute: m_Sprite
@@ -47,9 +47,10 @@ AnimationClip:
       isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     pptrCurveMapping:
-    - {fileID: -6423867965425660988, guid: 589e0aa0becd5024bb1c4da887cdd9c8, type: 3}
-    - {fileID: 2534657202276020473, guid: 589e0aa0becd5024bb1c4da887cdd9c8, type: 3}
+    - {fileID: -8684840309659210511, guid: d76ee548275720b4ba2acd9bb888cf5a, type: 3}
+    - {fileID: -6404507051253915178, guid: d76ee548275720b4ba2acd9bb888cf5a, type: 3}
     - {fileID: 2534657202276020473, guid: 589e0aa0becd5024bb1c4da887cdd9c8, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2

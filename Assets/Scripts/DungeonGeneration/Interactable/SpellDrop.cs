@@ -8,7 +8,7 @@ public class SpellDrop : Interactable
     void Start()
     {
         BoxCollider2D box = GetComponent<BoxCollider2D>();
-        Physics2D.IgnoreCollision(box, PlayerController.instance.GetComponent<CapsuleCollider2D>(), true);
+        Physics2D.IgnoreCollision(box, WraithController.instance.GetComponent<CapsuleCollider2D>(), true);
     }
 
     public void SetSpell(int type, int which)

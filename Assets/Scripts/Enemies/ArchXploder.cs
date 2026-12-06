@@ -39,7 +39,7 @@ public class ArchXploder : EnemyBase
             chargeAnim.SetTrigger("Charge");
 
             //Debug.Log("spawning marker");
-            GameObject markerObj = Instantiate(marker, PlayerController.instance.transform.position, Quaternion.identity);
+            GameObject markerObj = Instantiate(marker, WraithController.instance.transform.position, Quaternion.identity);
             MarkerXploder mark = markerObj.GetComponent<MarkerXploder>();
 
             //Debug.Log("marker added");

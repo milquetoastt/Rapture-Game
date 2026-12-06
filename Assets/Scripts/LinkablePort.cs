@@ -1,0 +1,38 @@
+using UnityEngine;
+using System.Collections;
+
+public class LinkablePort : MonoBehaviour
+{
+    public bool canLink;
+    [Header("Pull")]
+    public bool pullTowards = false;
+    public float pullStrength = 10f;
+    public float shakeDuration = .75f, shakeMagnitude = 10f;
+    public void ActivatePort()
+    {
+        Debug.Log("Activating port");
+        if (pullTowards)
+            PullPlayer();
+    }
+
+    private void PullPlayer()
+    {
+        StartCoroutine(DisableCollider());
+        Rigidbody2D rb = WraithController.instance.GetComponent<Rigidbody2D>();
+        Vector2 dir = (transform.position - WraithController.instance.transform.position).normalized;
+        rb.linearVelocity = Vector2.zero;
+        rb.AddForce(dir * pullStrength, ForceMode2D.Impulse);
+        
+        WraithController.instance.JumpStarParticleCaller(false);
+    }
+
+    IEnumerator DisableCollider()
+    {
+        Collider2D selfCollider = GetComponent<Collider2D>();
+        selfCollider.enabled = false;
+        yield return new WaitForSeconds(.02f);
+        FindObjectOfType<CinemachineMouseOffset2DD>().ShakeCamera(shakeDuration, shakeMagnitude);
+        yield return new WaitForSeconds(2f);
+        selfCollider.enabled = true;
+    }
+}

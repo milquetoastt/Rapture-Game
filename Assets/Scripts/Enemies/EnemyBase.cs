@@ -10,6 +10,7 @@ public class EnemyBase : MonoBehaviour
     public DungeonRoom myRoom;
     public bool stunned = false;
     public int experience = 1;
+    public int contactDamage = 10;
     public int element;
 	public Animator anim;
 
@@ -51,6 +52,10 @@ public class EnemyBase : MonoBehaviour
 
     protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
+        if (collision.tag == "Player")
+        {
+            WraithController.instance.TakeHit(contactDamage, 2f,  transform.position);
+        }
         SpellStats spell = collision.GetComponent<SpellStats>();
 
         if (spell != null)

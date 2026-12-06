@@ -9,6 +9,10 @@ public class VelocitySquashStretch : MonoBehaviour
     public float speedNeededForMax = 12f;
     public float returnSpeed = 14f;
 
+    [Header("axes")]
+    public bool stretchHorizontal = false;
+    public bool stretchVertical = true;
+
     private Vector3 startScale;
     private Quaternion startVisualRotation;
 
@@ -24,6 +28,11 @@ public class VelocitySquashStretch : MonoBehaviour
     void LateUpdate()
     {
         Vector2 vel = rb.linearVelocity;
+
+        // only let enabled axes drive the stretch
+        if (!stretchHorizontal) vel.x = 0f;
+        if (!stretchVertical) vel.y = 0f;
+
         //huge thanks to youtube tutorial for this
         if (vel.sqrMagnitude < 0.01f)
         {

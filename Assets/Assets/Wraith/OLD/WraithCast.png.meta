@@ -1,19 +1,25 @@
 fileFormatVersion: 2
-guid: 1c459fda70315cb48a72574cae21ca7a
+guid: 785210135ccc05b4c9d2dcfb4e2f57f2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6056078316713781076
-    second: WraithIDLE_0
+      213: -2789851640781649032
+    second: WraithCast_0
   - first:
-      213: -5349115612082165931
-    second: WraithIDLE_1
+      213: 3168356140218781069
+    second: WraithCast_1
   - first:
-      213: -1006691294202897607
-    second: WraithIDLE_2
+      213: 8221840905909454168
+    second: WraithCast_2
   - first:
-      213: -2452150502321502938
-    second: WraithIDLE_3
+      213: -7809622755063464234
+    second: WraithCast_3
+  - first:
+      213: 2335993754238508397
+    second: WraithCast_4
+  - first:
+      213: -1349748951254740349
+    second: WraithCast_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -65,7 +71,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -148,7 +156,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: WraithIDLE_0
+      name: WraithCast_0
       rect:
         serializedVersion: 2
         x: 0
@@ -163,14 +171,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 457abaf74238b0450800000000000000
-      internalID: 6056078316713781076
+      spriteID: 87b4b27c6b47849d0800000000000000
+      internalID: -2789851640781649032
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WraithIDLE_1
+      name: WraithCast_1
       rect:
         serializedVersion: 2
         x: 64
@@ -185,14 +193,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 557a85f01bf14c5b0800000000000000
-      internalID: -5349115612082165931
+      spriteID: d8d0ba37f1348fb20800000000000000
+      internalID: 3168356140218781069
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WraithIDLE_2
+      name: WraithCast_2
       rect:
         serializedVersion: 2
         x: 128
@@ -207,14 +215,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 93bde820a938702f0800000000000000
-      internalID: -1006691294202897607
+      spriteID: 85542842eb8d91270800000000000000
+      internalID: 8221840905909454168
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WraithIDLE_3
+      name: WraithCast_3
       rect:
         serializedVersion: 2
         x: 192
@@ -229,8 +237,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 625c4553c1638fdd0800000000000000
-      internalID: -2452150502321502938
+      spriteID: 6de72ae3b75ae9390800000000000000
+      internalID: -7809622755063464234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WraithCast_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6ddaee51fd1b6020800000000000000
+      internalID: 2335993754238508397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WraithCast_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3825188ea7ab44de0800000000000000
+      internalID: -1349748951254740349
       vertices: []
       indices: 
       edges: []
@@ -239,7 +291,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5b900bb38e21d874cbb8f117a07fb996
+    spriteID: be3c4b3dd2f3a8d4babb05400d0242ab
     internalID: 0
     vertices: []
     indices: 
@@ -251,10 +303,12 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      WraithIDLE_0: 6056078316713781076
-      WraithIDLE_1: -5349115612082165931
-      WraithIDLE_2: -1006691294202897607
-      WraithIDLE_3: -2452150502321502938
+      WraithCast_0: -2789851640781649032
+      WraithCast_1: 3168356140218781069
+      WraithCast_2: 8221840905909454168
+      WraithCast_3: -7809622755063464234
+      WraithCast_4: 2335993754238508397
+      WraithCast_5: -1349748951254740349
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

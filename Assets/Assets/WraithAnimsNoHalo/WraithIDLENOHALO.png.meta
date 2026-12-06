@@ -1,25 +1,19 @@
 fileFormatVersion: 2
-guid: 785210135ccc05b4c9d2dcfb4e2f57f2
+guid: 01cdd2f2700d2d74c843ebbb5bdde2f3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2789851640781649032
-    second: WraithCast_0
+      213: -4089823698818106719
+    second: WraithIDLENOHALO_0
   - first:
-      213: 3168356140218781069
-    second: WraithCast_1
+      213: 8779789222218923300
+    second: WraithIDLENOHALO_1
   - first:
-      213: 8221840905909454168
-    second: WraithCast_2
+      213: -8994069492626316658
+    second: WraithIDLENOHALO_2
   - first:
-      213: -7809622755063464234
-    second: WraithCast_3
-  - first:
-      213: 2335993754238508397
-    second: WraithCast_4
-  - first:
-      213: -1349748951254740349
-    second: WraithCast_5
+      213: -3642776068691559780
+    second: WraithIDLENOHALO_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -71,7 +65,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -100,19 +96,6 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -154,7 +137,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: WraithCast_0
+      name: WraithIDLENOHALO_0
       rect:
         serializedVersion: 2
         x: 0
@@ -169,14 +152,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 87b4b27c6b47849d0800000000000000
-      internalID: -2789851640781649032
+      spriteID: 1aaf8f5c3070e37c0800000000000000
+      internalID: -4089823698818106719
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WraithCast_1
+      name: WraithIDLENOHALO_1
       rect:
         serializedVersion: 2
         x: 64
@@ -191,14 +174,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d8d0ba37f1348fb20800000000000000
-      internalID: 3168356140218781069
+      spriteID: 42d7921c7c318d970800000000000000
+      internalID: 8779789222218923300
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WraithCast_2
+      name: WraithIDLENOHALO_2
       rect:
         serializedVersion: 2
         x: 128
@@ -213,14 +196,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 85542842eb8d91270800000000000000
-      internalID: 8221840905909454168
+      spriteID: e82a4d6f275ae2380800000000000000
+      internalID: -8994069492626316658
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: WraithCast_3
+      name: WraithIDLENOHALO_3
       rect:
         serializedVersion: 2
         x: 192
@@ -235,52 +218,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6de72ae3b75ae9390800000000000000
-      internalID: -7809622755063464234
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: WraithCast_4
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d6ddaee51fd1b6020800000000000000
-      internalID: 2335993754238508397
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: WraithCast_5
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3825188ea7ab44de0800000000000000
-      internalID: -1349748951254740349
+      spriteID: c9a785d3772427dc0800000000000000
+      internalID: -3642776068691559780
       vertices: []
       indices: 
       edges: []
@@ -289,7 +228,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: be3c4b3dd2f3a8d4babb05400d0242ab
+    spriteID: 8546c52e78d80594196d3c46d6c1e04d
     internalID: 0
     vertices: []
     indices: 
@@ -301,12 +240,10 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      WraithCast_0: -2789851640781649032
-      WraithCast_1: 3168356140218781069
-      WraithCast_2: 8221840905909454168
-      WraithCast_3: -7809622755063464234
-      WraithCast_4: 2335993754238508397
-      WraithCast_5: -1349748951254740349
+      WraithIDLENOHALO_0: -4089823698818106719
+      WraithIDLENOHALO_1: 8779789222218923300
+      WraithIDLENOHALO_2: -8994069492626316658
+      WraithIDLENOHALO_3: -3642776068691559780
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

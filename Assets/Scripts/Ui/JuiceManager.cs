@@ -35,9 +35,9 @@ public class JuiceManager : MonoBehaviour
 
     public IEnumerator PauseTimeCoroutine(float duration)
     {
-        UIManager.instance.gameIsPaused = true;
+        //UIManager.instance.gameIsPaused = true;
         Time.timeScale = 0;
-        ManaResource.instance.allowTimeControl = false;
+        //ManaResource.instance.allowTimeControl = false;
         
         float endTime = Time.realtimeSinceStartup + duration;
         while (Time.realtimeSinceStartup < endTime)
@@ -46,8 +46,8 @@ public class JuiceManager : MonoBehaviour
         }
         
         Time.timeScale = 1f;
-        UIManager.instance.gameIsPaused = false;
-        ManaResource.instance.allowTimeControl = true;
+        //UIManager.instance.gameIsPaused = false;
+        //ManaResource.instance.allowTimeControl = true;
 
         pauseRoutine = null;
     }
