@@ -13378,6 +13378,10 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 453892962221555797
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
     - rid: 4237531702783639757
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
@@ -13385,7 +13389,7 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 453892962221555797
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -16938,6 +16942,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1628207947}
   - component: {fileID: 1628207946}
+  - component: {fileID: 1628207949}
   - component: {fileID: 1628207948}
   m_Layer: 0
   m_Name: Virtual Camera
@@ -17029,10 +17034,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 1338707710505120077}
   mainCam: {fileID: 519420031}
+  mouseInfluenceInUse: 0
   maxOffset: 4
   mouseInfluence: 0
   smoothTime: 0.01
   yMouseInfluence: 0
+--- !u!114 &1628207949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1628207945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49743786c8b4e084dbedf323121607b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CinemachineCameraEffects
+  player: {fileID: 0}
+  maxAngle: 5
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 8.570409
+      outSlope: 8.570409
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.06306306
+    - serializedVersion: 3
+      time: 0.2454834
+      value: 0.9928589
+      inSlope: 0.27336076
+      outSlope: 0.27336076
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.17314762
+    - serializedVersion: 3
+      time: 0.99999994
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  duration: 0.75
+  elapsed: 0
   shakeDuration: 0
   shakeMagnitude: 0.2
   shakeFrequency: 25

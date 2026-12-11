@@ -62,7 +62,7 @@ public class JuiceManager : MonoBehaviour
         damageText.Setup(damage);
 
         // always allow shake
-        FindObjectOfType<CinemachineMouseOffset2DD>().ShakeCamera(shakeDuration, shakeMagnitude);
+        FindObjectOfType<CinemachineCameraEffects>().ShakeCamera(shakeDuration, shakeMagnitude);
 
         // only one actual pause
         if (!hitJuiceRunning)

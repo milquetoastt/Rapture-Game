@@ -17,12 +17,15 @@ public class LinkablePort : MonoBehaviour
 
     private void PullPlayer()
     {
+        Vector3 wraithPos = WraithController.instance.transform.position;
+        Vector3 portPos = this.transform.position;
         StartCoroutine(DisableCollider());
         Rigidbody2D rb = WraithController.instance.GetComponent<Rigidbody2D>();
         Vector2 dir = (transform.position - WraithController.instance.transform.position).normalized;
         rb.linearVelocity = Vector2.zero;
         rb.AddForce(dir * pullStrength, ForceMode2D.Impulse);
-        
+
+        CinemachineCameraEffects.instance.PortPullDutchTilt(wraithPos, portPos);
         WraithController.instance.JumpStarParticleCaller(false);
     }
 
@@ -31,7 +34,7 @@ public class LinkablePort : MonoBehaviour
         Collider2D selfCollider = GetComponent<Collider2D>();
         selfCollider.enabled = false;
         yield return new WaitForSeconds(.02f);
-        FindObjectOfType<CinemachineMouseOffset2DD>().ShakeCamera(shakeDuration, shakeMagnitude);
+        FindObjectOfType<CinemachineCameraEffects>().ShakeCamera(shakeDuration, shakeMagnitude);
         yield return new WaitForSeconds(2f);
         selfCollider.enabled = true;
     }
