@@ -4,7 +4,7 @@ using System;
 public class SoulLinkVisual : MonoBehaviour
 {
     public SpriteRenderer sr;
-    public float extendSpeed = 60f; // units per second
+    public float extendSpeed = 60f;
 
     private Transform origin;
     private Collider2D target;
@@ -12,6 +12,7 @@ public class SoulLinkVisual : MonoBehaviour
     private float length;
     private float height;
     private bool reached;
+    public bool Reached => reached;
 
     public void Init(Transform origin, Collider2D target, Action onReached = null)
     {
@@ -20,7 +21,7 @@ public class SoulLinkVisual : MonoBehaviour
         this.onReached = onReached;
         length = 0f;
         reached = false;
-        height = sr.sprite.bounds.size.y; // native sprite height
+        height = sr.sprite.bounds.size.y;
 
         transform.position = origin.position;
         sr.size = new Vector2(0f, height);
@@ -34,7 +35,6 @@ public class SoulLinkVisual : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
         Vector2 start = origin.position;
         Vector2 end = target.bounds.center;
         Vector2 toTarget = end - start;
@@ -45,7 +45,6 @@ public class SoulLinkVisual : MonoBehaviour
             length = Mathf.MoveTowards(length, dist, extendSpeed * Time.deltaTime);
             if (length >= dist)
             {
-                //
                 reached = true;
                 
                 onReached?.Invoke();

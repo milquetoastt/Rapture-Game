@@ -32,7 +32,7 @@ public class DungeonRoom : MonoBehaviour
     public Portal[] portals;
     public bool encounterStarted = false;
     public bool roomCleared = false;
-    private List<EnemyBase> aliveEnemies = new List<EnemyBase>();
+    private List<OLDEnemyBase> aliveEnemies = new List<OLDEnemyBase>();
     
     [Header("dont touch these >:(")]
     public GameObject[] assignedEnemyPrefabs;
@@ -123,7 +123,7 @@ public class DungeonRoom : MonoBehaviour
                 }
             }
 
-            EnemyBase enemy = enemyOBJ.GetComponent<EnemyBase>();
+            OLDEnemyBase enemy = enemyOBJ.GetComponent<OLDEnemyBase>();
 
             if (enemy != null)
             {
@@ -134,7 +134,7 @@ public class DungeonRoom : MonoBehaviour
         }
     }
 
-    public void EnemyDied(EnemyBase deadEnemy)
+    public void EnemyDied(OLDEnemyBase deadEnemy)
     {
         if (aliveEnemies.Contains(deadEnemy))
         {

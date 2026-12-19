@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Goob : EnemyBase
+public class Goob : OLDEnemyBase
 {
 
     public int damage = 1;
@@ -26,7 +26,7 @@ public class Goob : EnemyBase
     {
         if (myRoom != null)
         {
-            myRoom.EnemyDied(this);
+            //myRoom.EnemyDied(this);
         }
 
         if (PlayerController.instance != null && tutorial)

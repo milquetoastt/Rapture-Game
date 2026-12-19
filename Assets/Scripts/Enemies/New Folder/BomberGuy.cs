@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class BomberGuy : EnemyBase
+public class BomberGuy : OLDEnemyBase
 {
     public PatrolEnemy patrol;
     public WindupRing ring;

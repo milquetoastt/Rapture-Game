@@ -65,4 +65,15 @@ public class ArchXploder : EnemyBase
         timer = 0;
         isCasting = false;
     }
+    
+    protected virtual void CheckForPlayer()
+    {
+
+        float dist = Vector2.Distance(transform.position, WraithController.instance.transform.position);
+
+        if (dist <= detectionRadius)
+        {
+            alerted = true;
+        }
+    }
 }

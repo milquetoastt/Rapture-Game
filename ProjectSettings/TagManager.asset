@@ -42,11 +42,20 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: New Layer 4
+    uniqueID: 3602996917
+    locked: 0
+  - name: MiddleBackground
+    uniqueID: 2223984845
+    locked: 0
+  - name: Closest Background
+    uniqueID: 1862174283
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Spells
-    uniqueID: 1331222235
+  - name: Foreground
+    uniqueID: 34668411
     locked: 0
   m_RenderingLayers:
   - Default

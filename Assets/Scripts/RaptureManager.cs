@@ -30,27 +30,27 @@ public class RaptureManager : MonoBehaviour
         instance = this;
     }
     
-    public void DoRapture(int spellElement, EnemyBase enemy)
+    public void DoRapture(int spellElement, OLDEnemyBase enemy)
     {
         Debug.Log("called DoRapture");
         //wind element = 0
-        if (spellElement == 0)
-            StartCoroutine(WindRapture(enemy));
+        //if (spellElement == 0)
+        //    StartCoroutine(WindRapture(enemy));
         
         //fire element = 1
-        else if (spellElement == 1)
-            StartCoroutine(FireRapture(enemy));
+        //else if (spellElement == 1)
+        //    StartCoroutine(FireRapture(enemy));
         
         //lightning element = 2
-        else if (spellElement == 2)
-            StartCoroutine(LightningRapture(enemy));
+        //else if (spellElement == 2)
+        //    StartCoroutine(LightningRapture(enemy));
 
         // water element = 3
-        else
-            StartCoroutine(WaterRapture(enemy));
+        //else
+        //    StartCoroutine(WaterRapture(enemy));
     }
     
-    private IEnumerator WindRapture(EnemyBase enemy)
+    private IEnumerator WindRapture(OLDEnemyBase enemy)
     {
         yield return new WaitForSeconds(.2f);
         for (int i = 0; i < windSlashes; i++)
@@ -65,7 +65,7 @@ public class RaptureManager : MonoBehaviour
         }
     }
     
-    private IEnumerator FireRapture(EnemyBase enemy)
+    private IEnumerator FireRapture(OLDEnemyBase enemy)
     {
         //DOT 
         yield return new WaitForSeconds(.2f);
@@ -89,11 +89,11 @@ public class RaptureManager : MonoBehaviour
         yield return new WaitForSeconds(.2f);
         Collider2D[] hits = Physics2D.OverlapCircleAll(enemy.transform.position, lightningRadius);
 
-        List<EnemyBase> enemies = new List<EnemyBase>();
+        List<OLDEnemyBase> enemies = new List<OLDEnemyBase>();
 
         foreach (Collider2D hit in hits)
         {
-            EnemyBase nme = hit.GetComponent<EnemyBase>();
+            OLDEnemyBase nme = hit.GetComponent<OLDEnemyBase>();
             if (nme == null) continue;
             //if (nme == enemy) continue;
             enemies.Add(nme);
@@ -101,7 +101,7 @@ public class RaptureManager : MonoBehaviour
         //loop through enemies, do hit
         if(enemies.Count > 0)  
             Debug.Log("atleast1enemy");
-        foreach (EnemyBase guy in enemies)
+        foreach (OLDEnemyBase guy in enemies)
         {
             if(guy.canBeStunned)
                 guy.StunCoroutine(.1f);
@@ -110,7 +110,7 @@ public class RaptureManager : MonoBehaviour
         }
     }
 
-    private IEnumerator WaterRapture(EnemyBase enemy)
+    private IEnumerator WaterRapture(OLDEnemyBase enemy)
     {
         // deal a chunk of damage
         // stun the enemy (if they can be stunned)

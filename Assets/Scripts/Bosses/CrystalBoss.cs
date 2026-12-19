@@ -3,7 +3,7 @@ using System.Collections;
 using System;
 using Random = UnityEngine.Random;
 
-public class CrystalBoss : EnemyBase
+public class CrystalBoss : OLDEnemyBase
 {
     private int maxHP;
 
@@ -70,7 +70,7 @@ public class CrystalBoss : EnemyBase
     {
         if (myRoom != null)
         {
-            myRoom.EnemyDied(this);
+            //myRoom.EnemyDied(this);
         }
         PlayerController.instance.GainExperience(experience);
         // play animation here

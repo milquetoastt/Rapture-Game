@@ -25,7 +25,7 @@ public class Frohg : EnemyBase
 
         timer += Time.deltaTime;
 
-        if (alerted && !stunned && timer >= castCooldown && !isJumping)
+        if (alerted && timer >= castCooldown && !isJumping)
         {
             dirToPlayer = WraithController.instance.transform.position.x - transform.position.x;
             FaceDirection(dirToPlayer);
@@ -78,8 +78,5 @@ public class Frohg : EnemyBase
         anim.SetTrigger("Landed");
     }
 
-    void DestroySelf()
-    {
-        Destroy(gameObject);
-    }
+    
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections;
-public class FroggyFresh : EnemyBase
+public class FroggyFresh : OLDEnemyBase
 {
     [Header("frog things")]
     public float castCooldown = 3f;

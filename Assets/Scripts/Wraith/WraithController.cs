@@ -59,7 +59,10 @@ public class WraithController : MonoBehaviour
     
     [Header("SoulLink")]
     public GameObject soulLinkRotator;
+    public Animator indicatorAnim;
+    public bool indicatorCanMove = true;
     public SoulLink soulLink;
+    private bool couldMoveLastFrame = true;
     
 
     private void Awake()
@@ -125,8 +128,9 @@ public class WraithController : MonoBehaviour
 
         if (controls.Player.SoulLink.WasPressedThisFrame())
         {
+            soulLink.LookForTarget();
             anim.SetTrigger("Cast");
-            
+            indicatorAnim.SetTrigger("Flash");
         }
         Vector2 moveVector = controls.Player.Move.ReadValue<Vector2>();
         horizontalInput = moveVector.x;
@@ -142,22 +146,25 @@ public class WraithController : MonoBehaviour
             
         }
         
+        UpdateTrail();
+
+        // track regaining movement BEFORE the early return, or the transition is never seen
+        bool canMoveNow = CanMove;
+        if (canMoveNow && !couldMoveLastFrame)
+            indicatorCanMove = true;
+        couldMoveLastFrame = canMoveNow;
+
+        if (!CanMove)
+            return;
+        
         //SOUL LINK reposition
-        if (moveVector != Vector2.zero)
+        if (indicatorCanMove && moveVector != Vector2.zero)
         {
             float angle = Mathf.Atan2(-moveVector.x, moveVector.y) * Mathf.Rad2Deg;
             angle = Mathf.Round(angle / 45f) * 45f;
             soulLinkRotator.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         }
         
-        
-        
-
-        UpdateTrail();
-
-        if (!CanMove)
-            return;
-
         // jump / double jump
         if (controls.Player.Jump.WasPressedThisFrame())
         {

@@ -1,5 +1,6 @@
 using UnityEngine;
-
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal; 
 
 public class CinemachineCameraEffects : MonoBehaviour
 {
@@ -12,6 +13,10 @@ public class CinemachineCameraEffects : MonoBehaviour
     public float elapsed;
     private float dutchStart;
     private float dutchTarget;
+    public Volume globalVolume;
+    private Bloom bloom;
+    private ChromaticAberration cAberration;
+    public float defaultAberrationIntensity = 0.195f;
     
     [Header("screen shake")]
     public float shakeDuration = 0f;
@@ -20,6 +25,7 @@ public class CinemachineCameraEffects : MonoBehaviour
 
     private Unity.Cinemachine.CinemachineVirtualCamera vcam;
     private Unity.Cinemachine.CinemachineFramingTransposer framing;
+    
 
     private float currentShakeTime;
     private float currentShakeMagnitude;
@@ -36,7 +42,10 @@ public class CinemachineCameraEffects : MonoBehaviour
             Debug.Log("finding player");
             player = WraithController.instance.transform;
         }
-
+        if (globalVolume.profile.TryGet(out cAberration))
+        {
+            cAberration.intensity.overrideState = true;
+        }
         instance = this;
     }
 
@@ -48,6 +57,7 @@ public class CinemachineCameraEffects : MonoBehaviour
             float linearT = Mathf.Clamp01(elapsed / duration);
             float curvedT = curve.Evaluate(linearT);
             vcam.m_Lens.Dutch = Mathf.LerpUnclamped(dutchStart, dutchTarget, curvedT);
+            cAberration.intensity.value = Mathf.LerpUnclamped(defaultAberrationIntensity, 1f, curvedT);
 
             if (linearT >= 1f) isDutching = false;
         }

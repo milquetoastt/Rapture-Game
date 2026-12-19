@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class Archer : EnemyBase
+public class Archer : OLDEnemyBase
 {
     public PatrolEnemy patrolEnemy;
     public LayerMask playerLayer;

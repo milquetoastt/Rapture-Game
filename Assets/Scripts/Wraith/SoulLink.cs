@@ -9,17 +9,20 @@ public class SoulLink : MonoBehaviour
     public float angleOfLink = 30f;
     public float linkCooldown = 1f;
     public int maxLinks = 3;
-
+    public Transform indicatorOrigin;
+    
     [Header("visual")]
     public SoulLinkVisual linkVisualPrefab;
     public float connectHoldTime = 0.3f;
-
     public float linkPauseTime;
+    
     public class Link
     {
         public GameObject target;
+        
         public Collider2D targetCollider;
         public SoulLinkVisual visual;
+        public EnemyBase enemy;
 
         public Link(GameObject target, Collider2D targetCollider)
         {
@@ -62,9 +65,13 @@ public class SoulLink : MonoBehaviour
         {
             if (links.Count >= maxLinks) break;
             if (IsLinked(candidate) || IsOnCooldown(candidate)) continue;
+            if (candidate.TryGetComponent(out EnemyBase deadCheck) && deadCheck.IsDead) continue;
 
             if (InRange(candidate) && InAngle(candidate) && HasLineOfSight(candidate))
+            {
+                WraithController.instance.indicatorCanMove = false;
                 CreateLink(candidate);
+            }
         }
     }
 
@@ -74,19 +81,28 @@ public class SoulLink : MonoBehaviour
 
         if (target.TryGetComponent(out LinkablePort port))
         {
+            
             Rigidbody2D wraithRB = wraith.GetComponent<Rigidbody2D>();
             wraithRB.linearVelocity = wraithRB.linearVelocity / 2;
             
             //JuiceManager.instance.PauseTime(linkPauseTime);
             pendingPorts.Add(target);
-            visual.Init(wraith, target, () => StartCoroutine(PortConnectRoutine(target, port, visual)));
+            visual.Init(indicatorOrigin, target, () => StartCoroutine(PortConnectRoutine(target, port, visual)));
             
             return;
         }
 
         Link link = new Link(target.gameObject, target);
         link.visual = visual;
-        visual.Init(wraith, target, () => WraithController.instance.LockInput(connectHoldTime));
+        target.TryGetComponent(out link.enemy);
+
+        // damage starts once the visual actually reaches the enemy
+        visual.Init(indicatorOrigin, target, () =>
+        {
+            WraithController.instance.LockInput(connectHoldTime);
+            if (link.enemy != null)
+                link.enemy.SetLink(true);
+        });
         links.Add(link);
 
         Debug.Log("Soul link created: " + target.gameObject.name);
@@ -97,11 +113,12 @@ public class SoulLink : MonoBehaviour
     IEnumerator PortConnectRoutine(Collider2D target, LinkablePort port, SoulLinkVisual visual)
     {
         Debug.Log("activating port");
-        JuiceManager.instance.PauseTime(.15f);
+        JuiceManager.instance.PauseTime(.25f);
         if (port != null) port.ActivatePort();
         WraithController.instance.LockInput(connectHoldTime);
 
         yield return new WaitForSeconds(connectHoldTime);
+        
 
         pendingPorts.Remove(target);
         if (visual != null) Destroy(visual.gameObject);
@@ -111,7 +128,7 @@ public class SoulLink : MonoBehaviour
     {
         if (pendingPorts.Contains(target)) return true;
         foreach (Link link in links)
-            if (link.targetCollider == target) return true;
+            if (link.target == target.gameObject) return true;
         return false;
     }
 
@@ -127,7 +144,10 @@ public class SoulLink : MonoBehaviour
         for (int i = links.Count - 1; i >= 0; i--)
         {
             Link link = links[i];
-            if (link.target == null || !InRange(link.targetCollider) || !HasLineOfSight(link.targetCollider))
+            if (link.target == null
+                || (link.enemy != null && link.enemy.IsDead)
+                || !InRange(link.targetCollider)
+                || !HasLineOfSight(link.targetCollider))
                 BreakLink(i);
         }
     }
@@ -135,10 +155,17 @@ public class SoulLink : MonoBehaviour
     void BreakLink(int index)
     {
         Link link = links[index];
+        if (link.enemy != null)
+            link.enemy.SetLink(false);
         links.RemoveAt(index);
 
         if (link.visual != null)
+        {
+            // broke before reaching: onReached never fires, so no input lock will unfreeze the indicator
+            if (!link.visual.Reached)
+                WraithController.instance.indicatorCanMove = true;
             Destroy(link.visual.gameObject);
+        }
 
         if (link.targetCollider != null)
         {
@@ -183,7 +210,7 @@ public class SoulLink : MonoBehaviour
     bool InAngle(Collider2D target)
     {
         if (wraith == null) return false;
-        Vector2 facing = transform.parent.up; // SOULLINKROTATOR's aim direction
+        Vector2 facing = transform.parent.up;
         Vector2 toTarget = (Vector2)target.bounds.center - (Vector2)wraith.position;
         return Vector2.Angle(facing, toTarget) <= angleOfLink;
     }
@@ -195,7 +222,7 @@ public class SoulLink : MonoBehaviour
         Vector2 dir = (Vector2)target.bounds.center - origin;
         RaycastHit2D hit = Physics2D.Raycast(origin, dir, dir.magnitude + 0.1f, sightMask);
 
-        Debug.Log("Ray to " + target.name + " hit: " + (hit.collider != null ? hit.collider.name : "nothing"));
+        
         Debug.DrawLine(origin, origin + dir, Color.red, 1f);
 
         return hit.collider == target;
